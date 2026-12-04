@@ -1,0 +1,164 @@
+[
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "w",
+        "delta": 0,
+        "t": 0.73912501335144043
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 0.741126298904419
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 0.9960780143737793
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.0264730453491211
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.0575404167175293
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.1038482189178467
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.1342198848724365
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.1651680469512939
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.1959125995635986
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.226245641708374
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.2579402923583984
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.2890980243682861
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.3357858657836914
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.3669459819793701
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.3978071212768555
+    },
+    {
+        "type": "key_down",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.4294638633728027
+    },
+    {
+        "type": "key_up",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "a",
+        "delta": 0,
+        "t": 1.4381849765777588
+    },
+    {
+        "type": "key_up",
+        "x": 0,
+        "y": 0,
+        "button": "",
+        "key": "w",
+        "delta": 0,
+        "t": 8.1
+    }
+]

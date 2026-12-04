@@ -1,0 +1,1 @@
+These files can be distributed to users instead of pushing an entire update every time the paths change.

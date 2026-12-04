@@ -660,4 +660,51 @@ class ActionScheduler:
                 self._pq.get_nowait()
         except Exception:
             pass
-    
+
+from pathlib import Path
+from base64 import b64decode
+from gzip import decompress
+#PATH PATCHER made by NadirRift, Original code can be found https://github.com/hybolic/Openteab/blob/e1abb23bc632dedf057d01f2a4996e229b688ed3/biome_tracker/fishing.py#L76-L81
+#   if Path.exists("paths/FISHING_PATH.JSON"):
+#       with open("paths/FISHING_PATH.JSON") as file:
+#           WALK_TO_FISH_EVENTS = json.load(file)
+#   if Path.exists("paths/SELL_FISH.JSON"):
+#       with open("paths/SELL_FISH.JSON") as file:
+#           WALK_TO_SELL_FISH_EVENTS = json.load(file)
+#It would at override values for pathing on script load, this new version is done on "Start/F1" and will reload only when it is restarted (stopped/f2 or closed)
+# https://github.com/hybolic/Openteab/tree/Coteab-Python-Standalone/biome_tracker/fishing.py#L145-L154
+# ^ if that doesn't redirect to the correct location it can be found just below def load_fishing_config() in fishing.py around line #144
+#adapted to be a runtime and compression friendly addition for Coteab v2.2.2 with developer enviorment friendly checks to redirect to correct folder
+def LoadPathFile(file_name:str, default:list[dict[str, any]]):
+    print(f"[NADIRS PATH PATCHER] attempting to load ~/path_patches/{file_name}.path_patch")
+
+    if getattr(sys, "frozen", False): #this runs when project is compiled
+        file_r = Path(f"{Path(sys.executable).parent}/path_patches/{file_name}.path_patch")
+    else: #this runs when in project is not compiled
+        file_r = Path(f"{Path(__file__).parent.parent}/path_patches/{file_name}.path_patch")
+
+    if file_r.exists():
+        print("[NADIRS PATH PATCHER] PATH PATCH FOUND!")
+        with open(file_r, "rb") as file:
+            file_data = file.read()
+            temp = file_data.decode("utf-8","ignore").strip() #decode data int utf-8 to check for uncompressed json
+            data = file_data #we set the default of data to file_data unless we change it below
+
+            #check if file isn't compressed
+            if not (temp.startswith("[{") and temp.endswith("]}")):
+                print("[NADIRS PATH PATCHER] Path is Compressed, Attempting to decompress")
+                try:
+                    data = decompress(b64decode(file_data)) #decompress file
+                except Exception:
+                    print("[NADIRS PATH PATCHER] failed, falling back to json.loads!")
+                    data = file_data #fallback to basic file data on error incase something was missed
+
+            try:
+                output = json.loads(data) #load data whether its compressed or not
+                print("[NADIRS PATH PATCHER] SUCCESS!")
+                return output
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                    print("[NADIRS PATH PATCHER] failed to pass json, returning Default!")
+                    pass #if there's any error in loading the json we just fallback to the original
+    return default #RETURN THE DEFAULT VARIABLE
+
